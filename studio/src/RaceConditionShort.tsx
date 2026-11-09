@@ -2,8 +2,8 @@ import "@fontsource/cairo/700.css";
 import "@fontsource/cairo/900.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/700.css";
-import { AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { clamp, CodeEditor, ease, Letters, MotionBg, SceneOut, Slam, Tok } from "./motion";
+import { AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useVideoConfig } from "remotion";
+import { clamp, CodeEditor, ease, Letters, MotionBg, SceneOut, Slam, TimeScale, Tok, useF } from "./motion";
 import { ATM, Atom, Check, DB, Hourglass, Lock, Phone, ServiceBox } from "./icons";
 import { theme } from "./theme";
 
@@ -12,6 +12,7 @@ import { theme } from "./theme";
 // change the start/length pairs in SCENES (frames @30fps); beats inside each
 // scene are local frames.
 
+// Design length of each scene (frames the animations were authored for).
 export const SCENES = {
   hook: [0, 390],
   ifEnough: [390, 240],
@@ -23,7 +24,29 @@ export const SCENES = {
   impossible: [2850, 270],
   challenge: [3120, 450],
 } as const;
-export const RACE_TOTAL = 3570;
+
+// Where each scene starts in the real voice-over (seconds). Found from pauses
+// in the recording + script length; edit these to fine-tune the sync.
+const VO_FILE = "race-vo.mp3";
+const VO_CUES: [keyof typeof SCENES, number][] = [
+  ["hook", 0],
+  ["ifEnough", 11.0],
+  ["traffic", 18.0],
+  ["steps", 28.95],
+  ["gap", 43.5],
+  ["pessimistic", 52.55],
+  ["atomic", 68.2],
+  ["impossible", 85.2],
+  ["challenge", 94.3],
+];
+const VO_END = 107.75;
+const FPS = 30;
+const TIMELINE = VO_CUES.map(([k, t], i) => {
+  const from = Math.round(t * FPS);
+  const to = Math.round((VO_CUES[i + 1]?.[1] ?? VO_END) * FPS);
+  return { k, from, len: to - from, scale: SCENES[k][1] / (to - from) };
+});
+export const RACE_TOTAL = Math.round(VO_END * FPS);
 
 const RED = "#ff3355";
 const GREEN = "#28c840";
@@ -32,7 +55,7 @@ const AR: React.CSSProperties = { fontFamily: theme.font, direction: "rtl", text
 const MONO: React.CSSProperties = { fontFamily: "JetBrains Mono", fontWeight: 700, direction: "ltr", fontVariantLigatures: "none" };
 
 const useSp = (delay: number, damping = 12) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - delay, fps, config: { damping, stiffness: 160, mass: 0.6 } });
 };
@@ -108,7 +131,7 @@ const Traveler: React.FC<{ from: number; to: number; y: number; start: number; d
   mono,
   size = 28,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   if (frame < start || frame > start + dur + 4) return null;
   const t = ease(frame, start, start + dur, Easing.inOut(Easing.quad));
   const x = from + (to - from) * t;
@@ -123,7 +146,7 @@ const Traveler: React.FC<{ from: number; to: number; y: number; start: number; d
 
 // ================= 1. Hook =================
 const Hook: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const atmIn = useSp(28, 14);
   const phoneIn = useSp(40, 14);
   const card = useSp(0);
@@ -204,7 +227,7 @@ const Hook: React.FC = () => {
 const IF_LINE: Tok[][] = [[["kw", "if"], ["p", " "], ["var", "balance"], ["p", " >= "], ["var", "amount"], ["p", ":"]]];
 
 const IfEnough: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const ed = useSp(6);
   const bal = frame >= 112 ? 0 : 1000;
   const r2 = ease(frame, 140, 168);
@@ -270,7 +293,7 @@ const RAIN = Array.from({ length: 16 }, (_, i) => ({
 }));
 
 const Traffic: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const part2 = ease(frame, 172, 186);
   const twin = useSp(122);
   const runT = ease(frame, 200, 320, Easing.inOut(Easing.sin));
@@ -377,7 +400,7 @@ const Traffic: React.FC = () => {
 const STEP_TEXT = ["الـ ATM بيسأل: الرصيد كام؟", "الموبايل بيسأل نفس السؤال", "الاتنين عدّوا من الـ if!"];
 
 const Steps: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const step = frame < 150 ? 0 : frame < 330 ? 1 : 2;
   const stepStart = [0, 150, 330][step];
   const badge = useSp(stepStart);
@@ -488,7 +511,7 @@ const Steps: React.FC = () => {
 
 // ================= 5. The gap =================
 const Gap: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const boxes = useSp(16);
   const glow = frame > 50 ? 0.5 + 0.5 * Math.sin(frame / 4) : 0;
   const Box: React.FC<{ ar: string; en: string; color: string }> = ({ ar, en, color }) => (
@@ -556,7 +579,7 @@ const Header: React.FC<{ n: string; title: string; color: string }> = ({ n, titl
 );
 
 const Pessimistic: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const { fps } = useVideoConfig();
   const row = useSp(170);
   const lockDrop = spring({ frame: frame - 186, fps, config: { damping: 9, stiffness: 200, mass: 0.6 } });
@@ -640,7 +663,7 @@ const CHECK_ROWS: Tok[][] = [
 ];
 
 const Atomic: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const phase2 = ease(frame, 392, 408);
   const go = ease(frame, 220, 260, Easing.inOut(Easing.quad));
   return (
@@ -727,7 +750,7 @@ const Atomic: React.FC = () => {
 
 // ================= 8. Impossible + optimistic teaser =================
 const Impossible: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const p2 = ease(frame, 140, 156);
   const hit = ease(frame, 30, 52, Easing.in(Easing.quad));
   const back = frame > 52 ? ease(frame, 52, 72, Easing.out(Easing.cubic)) : 0;
@@ -792,7 +815,7 @@ const Thumb: React.FC<{ size: number; on: boolean }> = ({ size, on }) => (
 );
 
 const Challenge: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const subT = ease(frame, 360, 366);
   const cursor = ease(frame, 320, 356, Easing.inOut(Easing.cubic));
   return (
@@ -891,11 +914,17 @@ export const RaceConditionShort: React.FC = () => {
   return (
     <AbsoluteFill>
       <MotionBg />
-      {parts.map(([k, C]) => (
-        <Sequence key={k} from={SCENES[k][0]} durationInFrames={SCENES[k][1]}>
-          <C />
-        </Sequence>
-      ))}
+      {TIMELINE.map(({ k, from, len, scale }) => {
+        const C = parts.find((p) => p[0] === k)![1];
+        return (
+          <Sequence key={k} from={from} durationInFrames={len}>
+            <TimeScale.Provider value={scale}>
+              <C />
+            </TimeScale.Provider>
+          </Sequence>
+        );
+      })}
+      <Audio src={staticFile(VO_FILE)} />
     </AbsoluteFill>
   );
 };

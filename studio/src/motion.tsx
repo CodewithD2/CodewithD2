@@ -1,5 +1,11 @@
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { createContext, useContext } from "react";
 import { theme } from "./theme";
+
+// Time scale for a scene: content is authored in "design" frames and played
+// back faster/slower to fit a real voice-over. 1 = no change.
+export const TimeScale = createContext(1);
+export const useF = () => useCurrentFrame() * useContext(TimeScale);
 
 // Reusable 2D motion-graphics building blocks (kinetic type, icons, code editor).
 // Every helper is a pure function of the (Sequence-local) frame.
@@ -7,7 +13,7 @@ import { theme } from "./theme";
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export const useSpring = (delay: number, config = { damping: 12, stiffness: 160, mass: 0.6 }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - delay, fps, config });
 };
@@ -17,7 +23,7 @@ export const ease = (frame: number, a: number, b: number, e = Easing.inOut(Easin
 
 // Scene wrapper: fades + scales out during the last `out` frames.
 export const SceneOut: React.FC<{ dur: number; out?: number; children: React.ReactNode }> = ({ dur, out = 8, children }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const t = ease(frame, dur - out, dur, Easing.in(Easing.cubic));
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - t, transform: `scale(${1 + t * 0.15})`, filter: `blur(${t * 8}px)` }}>
@@ -34,7 +40,7 @@ export const Slam: React.FC<{
   from?: "up" | "down" | "zoom";
 }> = ({ delay, children, style, from = "zoom" }) => {
   const s = useSpring(delay);
-  const frame = useCurrentFrame();
+  const frame = useF();
   if (frame < delay) return null;
   const tr =
     from === "zoom"
@@ -54,7 +60,7 @@ export const Letters: React.FC<{ text: string; delay: number; stagger?: number; 
   colorFrom,
   color2,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const { fps } = useVideoConfig();
   return (
     <div style={{ display: "flex", direction: "ltr", ...style }}>
@@ -87,7 +93,7 @@ export const DrawPath: React.FC<{
   fill?: string;
   width?: number;
 }> = ({ d, start, dur = 18, stroke = theme.accent, fill, width = 8 }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const t = ease(frame, start, start + dur);
   const f = fill ? ease(frame, start + dur * 0.7, start + dur + 6) : 0;
   return (
@@ -108,7 +114,7 @@ export const DrawPath: React.FC<{
 
 // Animated background: dark gradient, drifting dot grid, two soft color blobs.
 export const MotionBg: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const { width, height } = useVideoConfig();
   const drift = (frame * 0.6) % 60;
   return (
@@ -169,7 +175,7 @@ export const CodeEditor: React.FC<{
   fontSize?: number;
   highlightLine?: { line: number; from: number; to: number };
 }> = ({ lines, start, cps, title, width, fontSize = 30, highlightLine }) => {
-  const frame = useCurrentFrame();
+  const frame = useF();
   const typed = Math.max(0, (frame - start) * cps);
   let budget = typed;
   let cursorPlaced = false;
