@@ -1,0 +1,21 @@
+{
+  "name": "codewithd2-studio",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Demo out/demo.mp4 --gl=swangle"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.1.0",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.250",
+    "@remotion/three": "^4.0.250",
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250",
+    "three": "^0.170.0",
+    "typescript": "^5.6.3"
+  }
+}
