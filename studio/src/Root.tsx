@@ -3,6 +3,7 @@ import { Demo } from "./Demo";
 import { VirtualMemory } from "./VirtualMemory";
 import { CartoonScene } from "./CartoonScene";
 import { EgyptShort } from "./EgyptShort";
+import { FastApiShort } from "./FastApiShort";
 
 export const Root: React.FC = () => (
   <>
@@ -34,6 +35,14 @@ export const Root: React.FC = () => (
     id="EgyptShort"
     component={EgyptShort}
     durationInFrames={300}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
+  <Composition
+    id="FastApiShort"
+    component={FastApiShort}
+    durationInFrames={450}
     fps={30}
     width={1080}
     height={1920}

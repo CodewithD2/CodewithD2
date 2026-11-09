@@ -64,6 +64,19 @@ Manim was considered and set aside. Use it only if heavy math animation is ever 
   - The worker in a kilt says "فضائيين؟! لا يا حبيبي".
   - He hauls a block on a sled with a side tracking shot and a fact card.
   - Crane-up reveal of the pyramid plus a CTA.
+- `src/motion.tsx`: the 2D motion-graphics kit.
+  - `SceneOut`: exit blur/zoom transition.
+  - `Slam`: kinetic word with spring.
+  - `Letters`: per-letter pop.
+  - `DrawPath`: SVG self-drawing icon strokes plus fill.
+  - `MotionBg`: drifting dots and color blobs.
+  - `CodeEditor`: typed code with syntax colors, cursor and line highlight.
+- `src/FastApiShort.tsx`: 15s 9:16 motion Short.
+  - Hook (API + lightning flash), then the FastAPI title.
+  - 3 feature cards with animated icons (speedometer, shield check, docs).
+  - 7-line endpoint typing, then a GET request travels to the server and a 200 OK JSON card appears.
+  - Kinetic outro plus CTA.
+  - Each scene is a `<Sequence>` with timings in `SCENES`.
 - `src/CartoonScene.tsx`: 10s story (greet, confused, whip-pan to error, shock jump, shrug).
   - `camera(frame)` keyframes position and target, plus an impact shake.
   - `pose(frame)` keyframes the acting.
@@ -99,6 +112,13 @@ npx remotion render src/index.ts <Id> out/<name>.mp4 --browser-executable=$B --g
 - Put a hook in big outlined text in the first second.
 - Keep all text between about y=250 and y=1490. The bottom ~430px and the right edge sit under the YouTube UI.
 - An outdoor scene needs a blue sky gradient plus a stronger key light and a lower hemisphere light. Otherwise the sand, pyramids and sky blend together.
+
+## Motion graphics (2D)
+
+- Pure 2D needs no `--gl` flag and renders fast: the 15s Short took about 30s on 4 cores. Prefer it for explainers.
+- Arabic mixed with code: wrap code or English fragments in `<bdi>` inside RTL text, or the bidi order scrambles.
+- For phone readability, code in a 980px-wide editor should be at least 36px.
+- Draw icons as small inline SVGs with `DrawPath`. Don't reuse real product logos (for example the FastAPI logo); draw our own.
 
 ## Lessons learned
 
