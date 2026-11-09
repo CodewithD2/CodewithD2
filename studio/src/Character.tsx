@@ -21,19 +21,40 @@ export type Pose = {
   blink: number; // 1 open, 0 closed
   mouth: "smile" | "flat" | "o" | "grin";
   breathe: number; // 0..1 idle phase
+  armFwd?: number; // both arms reach forward (pulling, pushing)
 };
 
-const SKIN = "#f6c79c";
-const HAIR = "#2b1d16";
-const PANTS = "#2d2a4a";
-const SHOE = "#f2f2f2";
+// Costume: swap colors and accessories to reuse one character across eras.
+export type Look = {
+  skin: string;
+  body: string;
+  pants: string;
+  hair: string;
+  shoe: string;
+  kilt?: string; // ancient Egyptian shendyt color
+  headband?: string;
+  pocket?: boolean;
+};
 
-export const Character: React.FC<{ pose: Pose; ramp: THREE.Texture; position?: [number, number, number] }> = ({
-  pose,
-  ramp,
-  position = [0, 0, 0],
-}) => {
+export const PROGRAMMER: Look = {
+  skin: "#f6c79c",
+  body: theme.primary,
+  pants: "#2d2a4a",
+  hair: "#2b1d16",
+  shoe: "#f2f2f2",
+  pocket: true,
+};
+
+
+export const Character: React.FC<{
+  pose: Pose;
+  ramp: THREE.Texture;
+  position?: [number, number, number];
+  look?: Look;
+}> = ({ pose, ramp, position = [0, 0, 0], look = PROGRAMMER }) => {
   const p = pose;
+  const { skin: SKIN, hair: HAIR, pants: PANTS, shoe: SHOE } = look;
+  const fwd = p.armFwd ?? 0;
   const breathe = Math.sin(p.breathe * Math.PI * 2) * 0.02;
 
   return (
@@ -57,16 +78,22 @@ export const Character: React.FC<{ pose: Pose; ramp: THREE.Texture; position?: [
         {/* Body (hoodie) */}
         <Part
           ramp={ramp}
-          color={theme.primary}
+          color={look.body}
           position={[0, 0.85 + breathe, 0]}
           scale={[1, 1 + breathe, 0.85]}
           geo={() => <capsuleGeometry args={[0.36, 0.32, 8, 24]} />}
         />
         {/* Hoodie pocket stripe */}
-        <mesh position={[0, 0.72, 0.31]}>
-          <boxGeometry args={[0.36, 0.05, 0.02]} />
-          <meshBasicMaterial color="#5a42cc" />
-        </mesh>
+        {look.pocket && (
+          <mesh position={[0, 0.72, 0.31]}>
+            <boxGeometry args={[0.36, 0.05, 0.02]} />
+            <meshBasicMaterial color="#5a42cc" />
+          </mesh>
+        )}
+        {/* Shendyt kilt */}
+        {look.kilt && (
+          <Part ramp={ramp} color={look.kilt} position={[0, 0.58, 0]} scale={[1, 1, 0.85]} geo={() => <cylinderGeometry args={[0.37, 0.45, 0.34, 24]} />} />
+        )}
 
         {/* Arms: pivot at shoulders */}
         {(
@@ -75,8 +102,8 @@ export const Character: React.FC<{ pose: Pose; ramp: THREE.Texture; position?: [
             [1, p.armR, p.armRSwing],
           ] as const
         ).map(([side, raise, swing]) => (
-          <group key={side} position={[side * 0.4, 1.12 + breathe, 0]} rotation={[0, 0, side * (0.18 + raise + swing)]}>
-            <Part ramp={ramp} color={theme.primary} position={[0, -0.24, 0]} geo={() => <capsuleGeometry args={[0.095, 0.3, 6, 12]} />} />
+          <group key={side} position={[side * 0.4, 1.12 + breathe, 0]} rotation={[-fwd, 0, side * (0.18 + raise + swing) * (1 - fwd * 0.7)]}>
+            <Part ramp={ramp} color={look.body} position={[0, -0.24, 0]} geo={() => <capsuleGeometry args={[0.095, 0.3, 6, 12]} />} />
             <Part ramp={ramp} color={SKIN} position={[0, -0.5, 0]} geo={() => <sphereGeometry args={[0.11, 16, 12]} />} />
           </group>
         ))}
@@ -94,6 +121,12 @@ export const Character: React.FC<{ pose: Pose; ramp: THREE.Texture; position?: [
             outline={1.03}
             geo={() => <sphereGeometry args={[0.6, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.42]} />}
           />
+          {look.headband && (
+            <mesh position={[0, 0.22, 0]} rotation={[Math.PI / 2 - 0.25, 0, 0]} scale={[1.05, 1, 1]}>
+              <torusGeometry args={[0.57, 0.05, 10, 40]} />
+              <meshToonMaterial color={look.headband} gradientMap={ramp} />
+            </mesh>
+          )}
           {/* Ears */}
           {[-1, 1].map((s) => (
             <Part key={s} ramp={ramp} color={SKIN} position={[s * 0.62, -0.02, 0]} scale={[0.5, 1, 0.8]} geo={() => <sphereGeometry args={[0.12, 16, 12]} />} />
