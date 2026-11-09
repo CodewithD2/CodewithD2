@@ -24,6 +24,20 @@ The user writes in Egyptian Arabic. Reply in Egyptian Arabic. All on-screen text
   - Level 3: full story episode (monthly).
 - **Still open:** final mascot, channel logo, target audience level, long-form vs Shorts focus, voice (own voice vs TTS). Ask the user about these instead of deciding them.
 
+## Second channel: Egyptian history (planned)
+
+The same studio serves a second channel about the history of Egypt. Proposed structure: `shared/` (engine), `code/` and `history/`. The same `Character` gets era costumes through the `Look` type.
+
+- **Eras:** Ancient Egypt, Ptolemaic/Roman, medieval (Fatimid Cairo, Saladin, Shajar al-Durr, Ain Jalut), Ottoman/French campaign, modern (Muhammad Ali, Suez Canal, 1919).
+- **Start** with ancient and medieval history. Post-1952 history is politically sensitive, so leave it for later.
+- **Rules:**
+  - Verify every fact against real sources and list the sources in the description.
+  - Never depict prophets or companions. Tell those parts through the narrator or symbols.
+  - Laugh at situations, never at the civilization or its people.
+- **Proposed first episode:** "مين بنى الأهرامات؟" (myth-busting the slaves/aliens claims).
+- **Key reusable asset to build:** a 3D map of Egypt (Nile, Delta) with camera fly-overs.
+- **Still open:** channel name (ideas: "حكاية مصر", "مصر ببساطة", "تاريخنا بالبلدي"), tone (comedy vs serious), Egyptian dialect vs simple Fusha, narrator (own voice or a mascot such as a witty ancient scribe).
+
 ## Stack
 
 | Piece | Role |
@@ -44,6 +58,12 @@ Manim was considered and set aside. Use it only if heavy math animation is ever 
 - `src/VirtualMemory.tsx`: 10s 2D explainer. The `MAPPINGS` table drives the arrows and RAM frames. MMU, swap to disk, captions.
 - `src/toon.tsx`: `useToonRamp()` (3-step cel ramp), `<Part>` (toon mesh plus inverted-hull black outline) and `<BlobShadow>`.
 - `src/Character.tsx`: cartoon programmer driven by a `Pose` object. Fields: rotY, jump, headTilt, headTurn, armL/armR/armRSwing, browL/browR/browLY/browRY, eyeScale, blink, mouth (smile | flat | o | grin), breathe.
+- `Character` takes `look={...}` (type `Look`: skin, body, pants, hair, shoe, optional kilt/headband/pocket). `PROGRAMMER` is the default look. `armFwd` in `Pose` reaches both arms forward for pulling or pushing.
+- `src/EgyptShort.tsx`: 10s 9:16 Short (1080x1920), "مين بنى الأهرامات؟".
+  - Aerial dive over Giza into the hook text.
+  - The worker in a kilt says "فضائيين؟! لا يا حبيبي".
+  - He hauls a block on a sled with a side tracking shot and a fact card.
+  - Crane-up reveal of the pyramid plus a CTA.
 - `src/CartoonScene.tsx`: 10s story (greet, confused, whip-pan to error, shock jump, shrug).
   - `camera(frame)` keyframes position and target, plus an impact shake.
   - `pose(frame)` keyframes the acting.
@@ -73,6 +93,13 @@ npx remotion render src/index.ts <Id> out/<name>.mp4 --browser-executable=$B --g
 - **Timing:** 2D/light 3D takes about 1-2 min per 5-10s. The full cel-shaded set with outlines took about 25 min for 10s on 4 CPU cores. Run long renders in the background, with `--concurrency=4`.
 - **Delivery:** send the finished MP4 to the user with SendUserFile (`display: render`). `out/` is git-ignored.
 
+## Shorts (9:16)
+
+- Use a composition at 1080x1920 with FOV around 55.
+- Put a hook in big outlined text in the first second.
+- Keep all text between about y=250 and y=1490. The bottom ~430px and the right edge sit under the YouTube UI.
+- An outdoor scene needs a blue sky gradient plus a stronger key light and a lower hemisphere light. Otherwise the sand, pyramids and sky blend together.
+
 ## Lessons learned
 
 - **Z-fighting:** two surfaces at the same height flicker (the floor disc vs the cylinder top). Offset one by about 0.01.
@@ -87,6 +114,5 @@ npx remotion render src/index.ts <Id> out/<name>.mp4 --browser-executable=$B --g
 - Lip sync from a voice track.
 - A second character for dialogue.
 - A walk cycle.
-- A 9:16 Shorts version of each composition.
 - A Page Fault scene for the virtual memory episode.
 - Scripted YouTube upload: YouTube Data API v3 plus OAuth refresh token plus GitHub Actions, discussed earlier. Note that unverified API projects upload private-only until Google's audit.
