@@ -4,6 +4,7 @@ import { VirtualMemory } from "./VirtualMemory";
 import { CartoonScene } from "./CartoonScene";
 import { EgyptShort } from "./EgyptShort";
 import { FastApiShort } from "./FastApiShort";
+import { RaceConditionShort, RACE_TOTAL } from "./RaceConditionShort";
 
 export const Root: React.FC = () => (
   <>
@@ -43,6 +44,14 @@ export const Root: React.FC = () => (
     id="FastApiShort"
     component={FastApiShort}
     durationInFrames={450}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
+  <Composition
+    id="RaceCondition"
+    component={RaceConditionShort}
+    durationInFrames={RACE_TOTAL}
     fps={30}
     width={1080}
     height={1920}

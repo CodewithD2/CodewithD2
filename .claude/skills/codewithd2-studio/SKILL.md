@@ -77,6 +77,11 @@ Manim was considered and set aside. Use it only if heavy math animation is ever 
   - 7-line endpoint typing, then a GET request travels to the server and a 200 OK JSON card appears.
   - Kinetic outro plus CTA.
   - Each scene is a `<Sequence>` with timings in `SCENES`.
+- `src/icons.tsx`: flat SVG icons: ATM (tap ripple, bills), Phone, DB (cylinder with label), Lock (open anim), Hourglass, Check (ok/fail), Atom, ServiceBox.
+- `src/RaceConditionShort.tsx`: about 2 min 9:16 Short from the user's Race Condition script, with 9 scenes.
+  - Scenes: hook ATM+phone balance to -1000, if-enough, traffic and title, step-by-step lanes, the gap, FOR UPDATE lock queue, atomic UPDATE + rows affected, impossible + Optimistic teaser, microservices question + like/subscribe.
+  - Timed to an estimated voice-over pace. When the user sends the real recording, re-time it by editing the `SCENES` start/length table.
+  - The user wants the on-screen channel name written "Code With D" in CTAs.
 - `src/CartoonScene.tsx`: 10s story (greet, confused, whip-pan to error, shock jump, shrug).
   - `camera(frame)` keyframes position and target, plus an impact shake.
   - `pose(frame)` keyframes the acting.
@@ -119,6 +124,15 @@ npx remotion render src/index.ts <Id> out/<name>.mp4 --browser-executable=$B --g
 - Arabic mixed with code: wrap code or English fragments in `<bdi>` inside RTL text, or the bidi order scrambles.
 - For phone readability, code in a 980px-wide editor should be at least 36px.
 - Draw icons as small inline SVGs with `DrawPath`. Don't reuse real product logos (for example the FastAPI logo); draw our own.
+
+## Working with user scripts
+
+- The user writes voice-over scripts and wants to discuss and approve every scene before you build.
+- Propose a scene list mapped to script paragraphs, and ask about voice, length, style and captions.
+- On-screen text is keywords only; full captions come after recording.
+- Turn ligatures off in code (`fontVariantLigatures: "none"`) so `>=` stays readable for beginners.
+- In `Letters`, a space must be a non-breaking space or flex collapses it.
+- In an SVG `foreignObject` flex box, wrap multi-line labels in one `<div>`.
 
 ## Lessons learned
 

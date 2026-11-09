@@ -70,7 +70,7 @@ export const Letters: React.FC<{ text: string; delay: number; stagger?: number; 
               color: colorFrom !== undefined && i >= colorFrom ? color2 : undefined,
             }}
           >
-            {ch}
+            {ch === " " ? "\u00A0" : ch}
           </span>
         );
       })}
@@ -194,7 +194,7 @@ export const CodeEditor: React.FC<{
         ))}
         <div style={{ marginLeft: 18, color: theme.muted, fontFamily: "JetBrains Mono", fontSize: 24 }}>{title}</div>
       </div>
-      <div style={{ padding: "22px 26px 28px", fontFamily: "JetBrains Mono", fontSize, fontWeight: 500, position: "relative" }}>
+      <div style={{ padding: "22px 26px 28px", fontFamily: "JetBrains Mono", fontSize, fontWeight: 500, position: "relative", fontVariantLigatures: "none" }}>
         {highlightLine && (
           <div
             style={{
