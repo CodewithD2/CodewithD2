@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Pixel"; src: url("../node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2"); }
+  @font-face { font-family: "CairoB"; font-weight: 900; src: url("../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "CairoB"; font-weight: 900; src: url("../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2"); unicode-range: U+0000-00FF; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #0b0820; }
+  #art { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; image-rendering: pixelated; }
+  .txt { position: absolute; left: 30px; top: 60px; width: 640px; text-align: center; }
+  /* Hard, stepped shadows read as pixel outlines. */
+  .cpp {
+    font-family: "Pixel"; font-size: 150px; line-height: 1; color: #5cf27a; letter-spacing: 4px;
+    text-shadow: 8px 0 #1a0f3d, -8px 0 #1a0f3d, 0 8px #1a0f3d, 0 -8px #1a0f3d, 8px 8px #1a0f3d, -8px 8px #1a0f3d, 8px -8px #1a0f3d, -8px -8px #1a0f3d, 16px 16px #ff3d7f;
+  }
+  .ar {
+    white-space: nowrap;
+    font-family: "CairoB"; font-weight: 900; direction: rtl; color: #fff; line-height: 1.12;
+    text-shadow: 6px 0 #1a0f3d, -6px 0 #1a0f3d, 0 6px #1a0f3d, 0 -6px #1a0f3d, 6px 6px #1a0f3d, -6px 6px #1a0f3d, 6px -6px #1a0f3d, -6px -6px #1a0f3d, 12px 12px #2a9df4;
+  }
+  .brand { font-family: "Pixel"; font-size: 40px; color: #fff; text-shadow: 5px 0 #0b0a2a, -5px 0 #0b0a2a, 0 5px #0b0a2a, 0 -5px #0b0a2a, 8px 8px #8a5cff; margin-bottom: 26px; }
+  .l3 { font-size: 56px; color: #ff5a6e; margin-top: 14px; line-height: 1.3; }
+  .l2 { font-size: 92px; color: #ffd84a; margin-top: 34px; line-height: 1.25; }
+</style>
+</head>
+<body>
+<canvas id="art" width="320" height="180"></canvas>
+<div style="position:absolute;left:1062px;top:643px;font-family:Pixel;font-size:30px;color:#0b0a2a">$300</div>
+<div class="txt">
+  <div class="brand">Instinct AI</div>
+  <div class="cpp">$10B</div>
+  <div class="ar l2">في 33 يوم بس!</div>
+  <div class="ar l3">وانت هتسلّمه إيميلك؟</div>
+</div>
+<script>
+// Pixel art on a 320x180 grid (each pixel = 4x4 on the 1280x720 thumbnail).
+const c = document.getElementById("art").getContext("2d");
+const P = (x, y, col) => { c.fillStyle = col; c.fillRect(x | 0, y | 0, 1, 1); };
+const R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+const hash = (x, y) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) ^ 0x5bd1e995; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+const noise = (x, y) => { // smooth value noise
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const s = (t) => t * t * (3 - 2 * t);
+  const a = hash(xi, yi), b = hash(xi + 1, yi), d = hash(xi, yi + 1), e = hash(xi + 1, yi + 1);
+  return a + (b - a) * s(xf) + (d - a) * s(yf) + (a - b - d + e) * s(xf) * s(yf);
+};
+
+// --- Dark background with a rising "valuation" chart ---
+const bands = ["#070615", "#0d0b26", "#141136", "#1b1645", "#231c55"];
+for (let y = 0; y < 180; y++) {
+  const f = y / 179 * (bands.length - 1), i = Math.floor(f), t = f - i;
+  for (let x = 0; x < 320; x++) P(x, y, bands[Math.min(bands.length - 1, i + (((x + y) % 2 ? 0.75 : 0.25) < t ? 1 : 0))]);
+}
+for (let x = 0; x < 320; x += 16) for (let y = 0; y < 180; y++) if (y % 2 === 0) P(x, y, "#ffffff10");
+for (let y = 0; y < 180; y += 16) for (let x = 0; x < 320; x++) if (x % 2 === 0) P(x, y, "#ffffff10");
+// chart line: flat, then a huge jump
+const pts = [[0, 150], [60, 146], [110, 140], [150, 136], [175, 118], [205, 70], [230, 28], [262, 10]];
+const thick = (x0, y0, x1, y1, col, w) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) R(Math.round(x0 + (x1 - x0) * i / n) - (w >> 1), Math.round(y0 + (y1 - y0) * i / n) - (w >> 1), w, w, col); };
+for (let k = 0; k < pts.length - 1; k++) { thick(...pts[k], ...pts[k + 1], "#0b0a2a", 6); }
+for (let k = 0; k < pts.length - 1; k++) { thick(...pts[k], ...pts[k + 1], "#5cf27a", 3); }
+// arrow head
+[[262, 10], [254, 10], [262, 18]].reduce((a, b) => (thick(...a, ...b, "#5cf27a", 3), a));
+// glow dots on the jump
+[[175, 118], [205, 70], [230, 28]].forEach(([x, y]) => { R(x - 3, y - 3, 6, 6, "#0b0a2a"); R(x - 2, y - 2, 4, 4, "#ffd84a"); });
+
+// --- Chat bubble (generic, green) ---
+const BX = 196, BY = 58, BWd = 112, BHt = 92;
+const rr = (x, y, w, h, r, col) => { for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { const dx = Math.max(r - xx, xx - (w - 1 - r), 0), dy = Math.max(r - yy, yy - (h - 1 - r), 0); if (dx * dx + dy * dy <= r * r) P(x + xx, y + yy, col); } };
+rr(BX - 2, BY - 2, BWd + 4, BHt + 4, 14, "#0b0a2a");
+rr(BX, BY, BWd, BHt, 12, "#25d366");
+rr(BX + 3, BY + 3, BWd - 6, BHt - 16, 10, "#3ee07c");
+// tail
+for (let i = 0; i < 14; i++) { R(BX + 8 + i, BY + BHt - 2 + i, 14 - i, 1, "#25d366"); P(BX + 7 + i, BY + BHt - 2 + i, "#0b0a2a"); P(BX + 22, BY + BHt - 2 + i, i < 13 ? "#0b0a2a" : "#0b0a2a"); }
+
+// --- Robot agent peeking out of the bubble ---
+const RX = BX + 56, RY = BY + 40;
+// antenna
+R(RX - 1, RY - 34, 3, 8, "#0b0a2a"); R(RX - 4, RY - 40, 9, 7, "#0b0a2a"); R(RX - 3, RY - 39, 7, 5, "#ff3d5a");
+// head
+R(RX - 26, RY - 27, 52, 40, "#0b0a2a"); R(RX - 24, RY - 25, 48, 36, "#d8d4ff"); R(RX - 24, RY + 5, 48, 6, "#a9a3e0");
+// visor
+R(RX - 20, RY - 19, 40, 20, "#0b0a2a");
+// glowing red sly eyes (angled)
+R(RX - 15, RY - 12, 10, 4, "#ff3d5a"); R(RX + 5, RY - 12, 10, 4, "#ff3d5a");
+R(RX - 15, RY - 14, 4, 2, "#ff3d5a"); R(RX + 11, RY - 14, 4, 2, "#ff3d5a");
+for (let x = RX - 17; x < RX + 17; x++) if ((x + RY) % 2 === 0) { P(x, RY - 17, "#ff3d5a55"); }
+// sly grin
+R(RX - 8, RY - 4, 16, 2, "#5cf27a"); R(RX + 8, RY - 6, 2, 2, "#5cf27a"); R(RX - 10, RY - 6, 2, 2, "#5cf27a");
+// ears
+R(RX - 30, RY - 14, 5, 14, "#0b0a2a"); R(RX + 25, RY - 14, 5, 14, "#0b0a2a");
+
+// --- Golden key held up (keys to your digital life) ---
+const KX = BX + 4, KY = BY + 60;
+const key = [
+  "..kkkkk...........",
+  ".kyyyyyk..........",
+  "kyyk.kyykkkkkkkkkk",
+  "kyk...kyyyyyyyyyyk",
+  "kyyk.kyykkkkkykyyk",
+  ".kyyyyyk......k.kk",
+  "..kkkkk...........",
+];
+key.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== ".") R(KX + x * 2, KY + y * 2, 2, 2, ch === "k" ? "#0b0a2a" : "#ffd84a"); }));
+// envelope (email) in the other hand
+const EVX = BX + 80, EVY = BY + 60;
+R(EVX, EVY, 30, 22, "#0b0a2a"); R(EVX + 2, EVY + 2, 26, 18, "#ffffff");
+for (let i = 0; i < 13; i++) { P(EVX + 2 + i, EVY + 2 + Math.round(i * 0.7), "#0b0a2a"); P(EVX + 27 - i, EVY + 2 + Math.round(i * 0.7), "#0b0a2a"); }
+R(EVX + 20, EVY - 4, 12, 12, "#0b0a2a"); R(EVX + 21, EVY - 3, 10, 10, "#ff3d5a"); R(EVX + 25, EVY - 1, 2, 4, "#ffffff"); R(EVX + 25, EVY + 4, 2, 2, "#ffffff");
+// robot hands
+R(KX + 34, KY + 2, 8, 8, "#0b0a2a"); R(KX + 35, KY + 3, 6, 6, "#d8d4ff");
+R(EVX - 6, EVY + 6, 8, 8, "#0b0a2a"); R(EVX - 5, EVY + 7, 6, 6, "#d8d4ff");
+
+// --- $300 invite ticket ---
+const TKX = 248, TKY = 156;
+R(TKX, TKY, 64, 18, "#0b0a2a"); R(TKX + 2, TKY + 2, 60, 14, "#ffd84a");
+for (let y = TKY + 4; y < TKY + 16; y += 3) P(TKX + 14, y, "#0b0a2a");
+</script>
+</body>
+</html>
