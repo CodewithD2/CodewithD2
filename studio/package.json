@@ -8,6 +8,7 @@
   "dependencies": {
     "@fontsource/cairo": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/press-start-2p": "^5.1.0",
     "@react-three/fiber": "^8.17.10",
     "@remotion/cli": "^4.0.250",
     "@remotion/three": "^4.0.250",
