@@ -5,6 +5,7 @@ import { CartoonScene } from "./CartoonScene";
 import { EgyptShort } from "./EgyptShort";
 import { FastApiShort } from "./FastApiShort";
 import { RaceConditionShort, RACE_TOTAL } from "./RaceConditionShort";
+import { InstinctThumb } from "./InstinctThumb";
 
 export const Root: React.FC = () => (
   <>
@@ -55,6 +56,14 @@ export const Root: React.FC = () => (
     fps={30}
     width={1080}
     height={1920}
+  />
+  <Composition
+    id="InstinctThumb"
+    component={InstinctThumb}
+    durationInFrames={1}
+    fps={30}
+    width={1280}
+    height={720}
   />
   </>
 );
