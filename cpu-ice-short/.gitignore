@@ -1,0 +1,7 @@
+node_modules/
+fr/
+*.mp4
+*.wav
+*.mp3
+*.ttf
+l[0-9].json
