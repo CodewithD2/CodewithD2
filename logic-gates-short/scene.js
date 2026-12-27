@@ -227,7 +227,7 @@ const w4={A0:wire(P4,[[-17,26],[-17,31]],ca),A1:wire(P4,[[-17,31],[-21,31],[-21,
 const G4={AND1:gate(P4,'AND',-17,38),OR:gate(P4,'OR',17,38),NOT:gate(P4,'NOT',-12,57,-Math.PI/2),AND2:gate(P4,'AND',15,62)};
 const clones=[-2,-1,1,2].map(k=>{const c=P4.clone();c.position.x=k*68;X2.add(c);return c});
 const GT={AND1:52.15,OR:58.55,NOT:60.75,AND2:62.55},WT={A0:52.5,A1:52.55,B0:52.5,B1:52.6,C0:52.7,C1:52.8,A2:58.9,B2:58.9,C2:60.5,N:61.0,O:62.3,S:62.9};
-const inA=t=>press(t,[[53.3,54.85],[59.35,60.0],[61.65,62.35],[65.5,77.1],[83.7,95]]),inB=t=>press(t,[[53.45,54.85],[61.7,62.35],[69.35,77.1],[83.9,95]]);
+const inA=t=>press(t,[[53.3,54.85],[56.85,58.2],[59.35,60.0],[61.65,62.35],[65.5,77.1],[83.7,95]]),inB=t=>press(t,[[53.45,54.85],[61.7,62.35],[69.35,77.1],[83.9,95]]);
 // ---------- clock and cameras
 const T2=-1,OT=t=>t;const PZ=z=>z;
 const K3=[{t:-1,d:.01,p:[-46,30,92],g:[0,14,0],dp:[34,-6,-26],dg:[0,-2,0],f:46},
@@ -287,7 +287,7 @@ function state2(t){
  for(const k in w4){w4[k].lit=st4[k];w4[k].grow=ss(WT[k],WT[k]+.3,t)}for(const k in GT){const g=G4[k],q=back(cl((t-GT[k])/.25));g.g.visible=t>GT[k];g.g.scale.setScalar(Math.max(.01,q));g.g.position.z=1+(1-cl((t-GT[k])/.2))*26;const on={AND1:AN,OR:ORv,NOT:(1-AN)*(t>65?1:0),AND2:ORv*(1-AN)}[k];g.m.emissiveIntensity=on*.35}
  IA.g.visible=IB.g.visible=t>49.6;for(const[L,T0]of[[B2,50.6],[B1,50.8]]){L.g.visible=t>T0-.35;L.g.position.y=82+land(t,T0,.35,70)}
  lamp(B2,AN,P4.visible&&t>49);lamp(B1,ORv*(1-AN)*built,P4.visible&&t>49);
- if(between(t,51.2,52.1))lamp(B2,.55+.45*Math.sin(t*14),true);if(between(t,55.2,56.7))lamp(B1,.55+.45*Math.sin(t*14),true);
+ if(between(t,51.2,52.1))lamp(B2,.55+.45*Math.sin(t*14),true);if(between(t,55.2,58.3))lamp(B1,.55+.45*Math.sin(t*14),true);
  clones.forEach((c,i)=>c.visible=between(t,77.4,80.45)&&t>77.45+Math.abs(i-1.5)*.12);if(between(t,77.3,80.5)){const q=Math.floor(t*7);B1.set(rnd(q,1)>.5?1:0);B2.set(rnd(q,2)>.5?1:0)}
  // three blocks fly in while they are being named
  if(between(t,46.2,49.75)){const L=[[G4.AND1,46.5,-19],[G4.OR,46.85,0],[G4.NOT,47.15,19]];L.forEach(([g,T0,x0],i)=>{g.g.visible=t>T0-.3;const out=ss(49.3,49.7,t);g.g.scale.setScalar(Math.max(.01,1.05*(1-out)));g.g.position.set(x0,54+land(t,T0,.3,60)+Math.abs(Math.sin(t*6+i))*2*ss(47.3,47.6,t),8);if(g===G4.NOT){g.g.rotation.z=0;g.g.children[2].rotation.z=0}g.m.emissiveIntensity=.1})}else{const N=G4.NOT;N.g.rotation.z=-Math.PI/2;N.g.children[2].rotation.z=Math.PI/2;for(const k in GT){const q=G4[k];q.g.position.x=q.x;q.g.position.y=q.y}}
@@ -297,7 +297,7 @@ function state2(t){
  if(t<8.75){tipOn(0,A.k,hov(a,kf(t,[[5.2,0],[5.6,1],[8.4,1],[8.7,0]])));tipOn(1,B.k,hov(b,kf(t,[[6.1,0],[6.5,1],[8.4,1],[8.7,0]])))}
  else if(t<20.95){tipOn(0,A.k,hov(a,kf(t,[[9.9,0],[10.25,1],[11.1,1],[11.4,0],[13.5,0],[13.85,1]])));tipOn(1,B.k,hov(b,kf(t,[[10.8,0],[11.2,1],[13.2,1],[13.6,1],[16,1],[16.2,0]])));burn=ss(19.4,20.2,t)}
  if(between(t,39.4,45)){tipOn(1,NS.k,hov(n,kf(t,[[40.1,0],[40.5,1],[43,1],[43.5,0]])))}
- if(t>52.8){tipOn(0,IA.k,hov(X,kf(t,[[52.85,0],[53.2,1],[54.85,1],[55.15,0],[58.8,0],[59.25,1],[60,1],[60.4,0],[61.2,0],[61.6,1],[62.35,1],[62.75,0],[64.95,0],[65.4,1],[77.1,1],[77.4,0],[83.4,0],[83.65,1],[86.5,1],[86.9,0]])));tipOn(1,IB.k,hov(Y,kf(t,[[52.95,0],[53.3,1],[54.85,1],[55.15,0],[61.2,0],[61.6,1],[62.35,1],[62.75,0],[68.75,0],[69.2,1],[77.1,1],[77.4,0],[83.5,0],[83.8,1],[86.5,1],[86.9,0]])))}
+ if(t>52.8){tipOn(0,IA.k,hov(X,kf(t,[[52.85,0],[53.2,1],[54.85,1],[55.15,0],[56.35,0],[56.75,1],[58.15,1],[58.5,0],[58.8,0],[59.25,1],[60,1],[60.4,0],[61.2,0],[61.6,1],[62.35,1],[62.75,0],[64.95,0],[65.4,1],[77.1,1],[77.4,0],[83.4,0],[83.65,1],[86.5,1],[86.9,0]])));tipOn(1,IB.k,hov(Y,kf(t,[[52.95,0],[53.3,1],[54.85,1],[55.15,0],[61.2,0],[61.6,1],[62.35,1],[62.75,0],[68.75,0],[69.2,1],[77.1,1],[77.4,0],[83.5,0],[83.8,1],[86.5,1],[86.9,0]])))}
  skinM.emissiveIntensity=burn*.75;if(burn>0&&t<21.3){const p=HD[0].position.clone();for(let i=0;i<34;i++){const u=(t*1.7+rnd(i))%1;puff(p.x+(rnd(i,1)-.5)*7+Math.sin(t*9+i)*u,p.y-2+u*18,p.z+2+(rnd(i,2)-.5)*6,(2.1+2*rnd(i,3))*Math.sin(Math.PI*Math.pow(u,.6))*burn,1.05-u*.85,rnd(i,6))}}
  if(between(t,14,19.4))for(let i=0;i<10;i++){const u=(t*1.6+rnd(i))%1,k=A.k.getWorldPosition(V(0,0,0));puff(k.x+(rnd(i,1)-.5)*8,k.y+u*12,k.z+3,(1+1.2*rnd(i,3))*Math.sin(Math.PI*u)*ss(18,18.6,t),-1,rnd(i,6))}
  // --- electricity presses the switch by itself
@@ -326,7 +326,7 @@ function hud2(t,f){
  if(t<1.6){const k=pop(t,.35,1.6);if(k>0){const[a,b]=proj(0,26,0);x.save();x.translate(a,b);x.rotate(.12*Math.sin(t*7));const q=.6+.55*Math.sin(k*1.9);x.scale(q,q);x.font='420px Bukra';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=54;x.strokeStyle='#241c30';x.strokeText('؟',0,0);x.fillStyle='#ffd53e';x.fillText('؟',0,0);x.restore()}}
  G(5.9,6.7,'مفتاح واحد',[-14,46,88],-60,-330);G(29.95,31.2,'بوابة',[0,29,10],230,-200);G(31.4,32.9,'كهربا',[0,46,2],250,-150);G(34.5,35.2,'ترانزستور',[-2,40,2],190,-190);
  G(36.6,37.4,'لمبة',[139,28,96],60,-150);G(37.55,38.3,'مفتاح',[115,48,98],-60,-190);G(40.75,41.9,'سكة أسهل',[-111,52,94],20,-230);
- G(58.75,59.8,'فيه حد داس؟',[17,52,92],-60,-330);G(61.2,62.4,'بس مش الاتنين',[-4,64,92],-40,-330);G(63.3,64.7,'الاتنين صح؟',[15,76,92],-190,-250);
+ G(57.45,58.4,'إزاي؟',[15,88,92],-190,120);G(58.75,59.8,'فيه حد داس؟',[17,52,92],-60,-330);G(61.2,62.4,'بس مش الاتنين',[-4,64,92],-40,-330);G(63.3,64.7,'الاتنين صح؟',[15,76,92],-190,-250);
  if(between(t,48.1,49.7))eq([['1',48.2,'#fff'],['+',48.8,'#ffd53e'],['1',49.1,'#fff']],330,t,250);
  if(between(t,73,77.2))eq([['1',73.05],['+',73.48,'#ffd53e'],['1',73.76],['=',74.2,'#ffd53e'],['2',74.62,'#6dff9c']],235,t,190);
  if(between(t,78.8,80.1))eq([['128',78.8],['+',79.0,'#ffd53e'],['64',79.1],['=',79.3,'#ffd53e'],['192',79.45,'#6dff9c']],330,t,130);
