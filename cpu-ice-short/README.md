@@ -1,11 +1,13 @@
-# لو حطيت تلج على البروسيسور؟ — first 13 s trial
+# لو حطيت تلج على البروسيسور؟ — 90 s Short
 
-Cel-shaded Three.js scene rendered frame by frame (1080×1920, 30 fps).
+Cel-shaded Three.js scene rendered frame by frame (1080×1920, 30 fps, 2704 frames).
 
-1. `npm i`, and put `29LT-Bukra-Bold.ttf` (licensed, not in the repo) and `Montserrat-Variable.ttf` in this folder.
-2. `python3 vo.py` makes `vo.wav` + word timings in `vo.json` (needs `edge-tts`, ffmpeg). The CA-bundle line at the top is only for the cloud container. To use your own recording, replace `vo.wav` and put its word timings in `vo.json`.
+Not in the repo: the voice recording, the videos, and the fonts. Put `29LT-Bukra-Bold.ttf` (licensed) and `Montserrat-Variable.ttf` in this folder, then `npm i`.
+
+1. Voice: save the recording as `v90.wav` (48 kHz mono) and `a16.wav` (16 kHz mono).
+2. `python3 tr.py` (faster-whisper) writes `wh.json`; `python3 align.py` matches it to the script and writes `vo.json`, the caption timings. `vo.json` here already has the final timings, including one hand-corrected word.
 3. `python3 snd.py` makes `mix.wav`; then `ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=7 -ar 48000 final.wav`.
-4. `python3 -m http.server 8123`, then `node render.cjs all fr 0 1` (frames), or `node render.cjs t st 1.6 8.5` (stills at given seconds).
-5. `ffmpeg -framerate 30 -i fr/%04d.jpg -i final.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -shortest out.mp4`
+4. `python3 -m http.server 8123`, then `node render.cjs all fr 0 1` for all frames (existing ones are skipped), or `node render.cjs t st 1.6 58` for stills at given seconds.
+5. `ffmpeg -framerate 30 -i fr/%04d.jpg -i final.wav -c:v libx264 -crf 25 -pix_fmt yuv420p -c:a aac -shortest out.mp4`
 
-Camera keys and event times are at the `timeline` section of `scene.js`; the motherboard city is `city.js`.
+In `scene.js`: `OM` maps recording time to the first act, `K3`/`KM` are the camera keys of the second act and of the microscope shots, `state2` holds its events, `hud2` its labels. The motherboard city is `city.js`.
