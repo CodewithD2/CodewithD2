@@ -15,6 +15,6 @@ Not in the repo: the voice recording, the video, and the fonts. Put `29LT-Bukra-
 2. `python3 tr.py` writes `wh.json`; `python3 align.py` writes the caption timings (`vo.json`, already here, with four onsets corrected by hand).
 3. `python3 snd.py` makes `mix.wav`; then `ffmpeg -i mix.wav -af "loudnorm=I=-14:TP=-3:LRA=7,alimiter=limit=0.7:level=false" -ar 48000 final.wav`.
 4. `python3 -m http.server 8127`, then `node rng.cjs fr 0 1 0-3062` for all frames (`fr k n a-b` splits them over n processes; existing frames are skipped), or `node render.cjs t st 1.6 58` for stills at given seconds.
-5. `ffmpeg -framerate 30 -i fr/%04d.jpg -i final.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -b:a 256k -t 102.1 out.mp4`
+5. `ffmpeg -framerate 30 -i fr/%04d.jpg -i final.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -b:a 320k -t 102.1 out.mp4` (at 256k the encoder left a click at 44.29 s)
 
 In `scene.js`, the episode starts at `A RAM MADE AT HOME`: `K3` holds the camera keys, `cell` builds one capacitor + transistor, `ePos` moves the electrons, `lev` is the bitline voltage, `GM` the game city, `state2` the events, `hud2` the labels.
