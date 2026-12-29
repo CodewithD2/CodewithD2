@@ -1,0 +1,2 @@
+{"name":"pixel-goals","private":true,"type":"commonjs","scripts":{"build":"esbuild src/main.js --bundle --outfile=build/bundle.js","render":"node render.js"},
+"dependencies":{"@fontsource/lalezar":"*","@fontsource/press-start-2p":"*","esbuild":"*","three":"*"}}
