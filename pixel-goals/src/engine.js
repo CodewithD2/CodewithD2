@@ -15,9 +15,9 @@ const mat=(o)=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,...o,fragmentSh
 
 /* ------------------------------------------------------------------ pitch */
 export const PITCH={L:52.5,W:34};
-function ground(){
-  const m=mat({uniforms:{},vertexShader:`out vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  fragmentShader:`in vec3 p;
+function ground(track=1){
+  const m=mat({uniforms:{trk:{value:track}},vertexShader:`out vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+  fragmentShader:`in vec3 p;uniform float trk;
   float h(vec2 c){return fract(sin(dot(c,vec2(127.1,311.7)))*43758.5453);}
   float ln(float d,float w){float f=max(length(vec2(dFdx(d),dFdy(d))),1e-5);return step(abs(d),max(w,.62*f));}
   void main(){vec2 q=p.xz;vec2 a=abs(q);
@@ -31,7 +31,7 @@ function ground(){
    vec2 bl=floor(q/vec2(1.9,1.1));float br=h(bl+19.);vec2 bf=abs(fract(q/vec2(1.9,1.1))-.5);
    if(br<.12&&floor(bf.x*8.)/8.+floor(bf.y*6.)/6.<.45)col*=1.07;
    bool inP=a.x<54.6&&a.y<36.;
-   if(!inP){col=vec3(.17,.50,.31); if(a.x>56.6||a.y>37.6){col=vec3(.62,.36,.40);float tr=max(a.x-56.6,a.y-37.6);if(abs(fract(tr/1.1)-.5)<.03+px*.25&&px<.5)col=vec3(.80,.62,.62);}}
+   if(!inP){col=vec3(.17,.50,.31); if(trk>.5&&(a.x>56.6||a.y>37.6)){col=vec3(.62,.36,.40);float tr=max(a.x-56.6,a.y-37.6);if(abs(fract(tr/1.1)-.5)<.03+px*.25&&px<.5)col=vec3(.80,.62,.62);}}
    float L=0.;vec2 e=vec2(52.5,34.);
    if(a.x<52.56&&a.y<34.06){L=max(L,ln(a.x-e.x,.06));L=max(L,ln(a.y-e.y,.06));L=max(L,ln(q.x,.06));
      float r=length(q);L=max(L,ln(r-9.15,.06));if(r<.25)L=1.;
@@ -46,8 +46,9 @@ function ground(){
 }
 /* ---------------------------------------------------------------- stands */
 const crowdU={t:{value:0},ex:{value:0}};
-function crowd(){
-  const G=new THREE.Group(),pos=[],col=[],rot=[],pal=[['#c4162c',2.6],['#8f1326',1.4],['#dfe2ee',3.2],['#2c3a66',5],['#3d4a78',4],['#17162a',4],['#5a6488',2]];
+export const CROWD=[['#c4162c',2.6],['#8f1326',1.4],['#dfe2ee',3.2],['#2c3a66',5],['#3d4a78',4],['#17162a',4],['#5a6488',2]];
+function crowd(pal=CROWD){
+  const G=new THREE.Group(),pos=[],col=[],rot=[];
   const sum=pal.reduce((a,b)=>a+b[1],0);let n=0;
   const side=(ax,az,dx,dz,len,ry)=>{ // start, along dir, outward = perpendicular
     const ox=Math.sin(ry+Math.PI),oz=Math.cos(ry+Math.PI);
@@ -230,9 +231,9 @@ export class Ball{
 export function ring(scene,color,R=.75){const o=new THREE.Mesh(new THREE.RingGeometry(R-.07,R+.07,40).rotateX(-Math.PI/2),mat({uniforms:{c:{value:hex(color)}},vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 c;void main(){oC=vec4(c,1.);oG=vec4(0.,0.,0.,1.);}`}));o.position.y=.03;o.renderOrder=-3;scene.add(o);return o;}
 /* ---------------------------------------------------------------- render */
 export class Stage{
-  constructor(boardCanvas){this.cv=document.createElement('canvas');this.R=new THREE.WebGLRenderer({canvas:this.cv,antialias:false,preserveDrawingBuffer:true});this.R.setSize(W,H,false);this.R.outputColorSpace=THREE.LinearSRGBColorSpace;THREE.ColorManagement.enabled=false;
+  constructor(boardCanvas,o={}){this.cv=document.createElement('canvas');this.R=new THREE.WebGLRenderer({canvas:this.cv,antialias:false,preserveDrawingBuffer:true});this.R.setSize(W,H,false);this.R.outputColorSpace=THREE.LinearSRGBColorSpace;THREE.ColorManagement.enabled=false;
     this.scene=new THREE.Scene();this.scene.background=null;this.cam=new THREE.PerspectiveCamera(40,W/H,.05,400);
-    this.scene.add(ground(),crowd(),boards(boardCanvas));this.goal=new Goal(1,200);this.goal2=new Goal(-1,201);this.scene.add(this.goal.g,this.goal2.g);
+    this.scene.add(ground(o.track??1),crowd(o.crowd),boards(boardCanvas));this.goal=new Goal(1,200);this.goal2=new Goal(-1,201);this.scene.add(this.goal.g,this.goal2.g);
     this.rt=new THREE.WebGLRenderTarget(W,H,{count:2,type:THREE.FloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true});
     this.pm=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:{a:{value:this.rt.textures[0]},g:{value:this.rt.textures[1]},fl:{value:0}},vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
      fragmentShader:`precision highp float;uniform sampler2D a,g;uniform float fl;out vec4 o;
