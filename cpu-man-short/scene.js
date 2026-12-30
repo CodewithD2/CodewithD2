@@ -394,7 +394,7 @@ function state(t0){
    if(t>60.1)for(let i=0;i<8;i++){const T0=60.1+i*.15,e=(t-T0)/.3;if(e>0&&e<1){const p=arcP([cx,PY+12,2],[FNP[0],FNP[1]+1,1],e,22);qb(String([7,4,9,6][i%4]),'oybt'[i%4],p.x,p.y,p.z,.55,e*4)}const e2=(t-T0-.3)/.7;if(e2>0&&e2<1)qb(String([5,8,3,2][i%4]),'g',OUT[0]+e2*3,PY+3+Math.abs(Math.sin(e2*6))*5*(1-e2),OUT[2]+e2*24,.55*cl(e2*9)*cl((1-e2)*6),e2*5)}}
   else{ // the line
    CA.D.set('cf',(x,w,h)=>{[7,4,9,6].forEach((v,i)=>{const X=(i%2)*w/2+10,Y=(i>>1)*h/2+10;x.fillStyle='#ffd34d';x.beginPath();x.roundRect(X,Y,w/2-20,h/2-20,18);x.fill();txt(x,String(v),X+w/4-10,Y+h/4-6,`900 ${Math.round(h*.36)}px Mont`,'#241c30')})});
-   const ser=t0<70.95;const f=ser?(t-68.2)/.62:phi(t);const kq=9,hold=between(t,78.0,86.95),gst=t>86.95&&t<89.85;
+   const ser=t0<70.95;const f=ser?Math.max(0,(t-68.2)/.62):phi(t);const kq=9,hold=between(t,78.0,86.95),gst=t>86.95&&t<89.85;
    if(t<BOOM&&t0>68)for(let k=0;k<40;k++){const q=ser?f-k*2:f-k;if(q>3.5||q<(ser?-6:-6))continue;const a=tokAt(q);if(!a||(t>82.9&&hold&&q>=2)||(gst&&q>=2))continue;const Qk=!ser&&k===kq;let lb=Qk?'؟':String((k%9)+1),co=Qk?'p':'oybt'[k%4];if(!ser&&k>kq)co=gst?'w':t>89.85?'g':co;qb(lb,co,a.p[0],a.p[1]+(hold&&q<0?Math.sin(t*5+k)*.5:0),a.p[2],a.k*(Qk?1.15:1),a.r+(hold?0:.2*Math.sin(t*3+k)))}
    const fr=f-Math.floor(f),inR=ser?Math.floor(f)%2===0:true,inA=ser?!inR:f>1;
    if(t<68.15){show(AL,SC.awake(0));show(CN,SC.awake(0))}
@@ -402,10 +402,10 @@ function state(t0){
    else if(t<83.1||t>89.86){const op=OPS[Math.floor(f)%4],hot=t>92.8;show(AL,hot&&t>94.4?SC.sign('!!!','#ff5a4a'):fr>.75&&!hold?SC.happy:hold?SC.sign('x','#ffd34d'):SC.sign(op));show(CN,hold||between(t,76.95,86.9)?SC.sign('?','#c9a6ff'):hot&&t>94.4?SC.sign('!!!','#ff5a4a'):SC.awake(-1));if(hold)CN.look(-1.1+.2*Math.sin(t*4),.05,1);else eyeTo(CN,...RDP);if(!hold)AL.sq(.07*Math.exp(-((fr+.7)%1)*7))}
    else if(t<86.95){show(AL,SC.dots(Math.floor(t*4)%3));show(CN,SC.sign('?','#c9a6ff'));CN.look(t>84.5?.5*Math.sin(t*3):.0,.35,1)}
    else if(t<88.35){show(AL,SC.dots(Math.floor(t*6)%3));show(CN,SC.awake(-1));eyeTo(CN,...RDP)}
-   else if(t0<89.15){show(AL,SC.bad('x = 8'));show(CN,SC.awake(0));CN.look(0,.5,1);AL.sq(.12*Math.exp(-(t-88.36)*8)*Math.cos((t-88.36)*30))}
+   else if(t0<89.15){show(AL,SC.bad('x = 16'));show(CN,SC.awake(0));CN.look(0,.5,1);AL.sq(.12*Math.exp(-(t-88.36)*8)*Math.cos((t-88.36)*30))}
    else{show(AL,SC.rew(Math.floor(t0*9)%2));show(CN,SC.rew(Math.floor(t0*9)%2));CN.look(-1,0,1)}
    // the page with the question
-   if(between(t0,76.9,117)){const y=t<77.7?-1:2;const br=t<80.45?0:t<81.3?1:2;page('C'+br,P3,between(t,77.2,92)?2:Math.floor(f)%6,(x,w,h,R9)=>{x.lineWidth=22;x.lineCap='round';x.lineJoin='round';const ar=(y1,y2,X,col)=>{x.strokeStyle=x.fillStyle=col;x.beginPath();x.moveTo(X-90,y1);x.bezierCurveTo(X+40,y1,X+40,y2,X-90,y2);x.stroke();x.beginPath();x.moveTo(X-150,y2);x.lineTo(X-86,y2-42);x.lineTo(X-86,y2+42);x.fill()};if(br===1)ar(R9*2.55,R9*5.5,930,'#2f9a5a');if(br===2)ar(R9*2.62,R9*3.5,930,'#d63f2f')})}
+   if(between(t0,76.9,117)){const y=t<77.7?-1:2;const br=t<80.45?0:t<81.3||t>89.85?1:2;page('C'+br,P3,between(t,77.2,92)?2:Math.floor(f)%6,(x,w,h,R9)=>{x.lineWidth=22;x.lineCap='round';x.lineJoin='round';const ar=(y1,y2,X,col)=>{x.strokeStyle=x.fillStyle=col;x.beginPath();x.moveTo(X-90,y1);x.bezierCurveTo(X+40,y1,X+40,y2,X-90,y2);x.stroke();x.beginPath();x.moveTo(X-150,y2);x.lineTo(X-86,y2-42);x.lineTo(X-86,y2+42);x.fill()};if(br===1)ar(R9*2.55,R9*5.5,930,'#2f9a5a');if(br===2)ar(R9*2.62,R9*3.5,930,'#d63f2f')})}
    // the guesser
    if(t0>85.9){const n=t<86.55?0:Math.min(5,1+Math.floor((t-86.55)/.09));PR.D.set('p'+n+(t>88.35&&t<89.9?'x':''),(x,w,h)=>{const bad=t>88.35&&t<89.9;for(let i=0;i<5;i++){x.fillStyle=i<n?(bad&&i===4?'#ff5a4a':'#7dffb0'):'#26304e';x.beginPath();x.arc(w*(.14+.18*i),h*.26,h*.10,0,7);x.fill()}if(n>4)txt(x,bad?'✗':'↷',w/2,h*.68,`900 ${Math.round(h*.5)}px Mont`,bad?'#ff5a4a':'#ffd34d')});PR.g.visible&&flash(t,86.42,[cx,PY+16,8],10)}
    // too fast
