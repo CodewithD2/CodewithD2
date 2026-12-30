@@ -434,7 +434,7 @@ function sum(t,T0,a,b,o,r,hold=.45,ax=null){const X=AL.g.position.x+EN.position.
 function alSc(k,f){AL.d.set(k,f)}
 const face9=(x,m)=>{x.strokeStyle='#7fe6ff';x.fillStyle='#7fe6ff';x.lineWidth=16;x.lineCap='round'};
 function state2(t){
- U.time.value=t;puffL.length=0;aN=0;eyes=[];faces=[];crN=0;qbReset();const f=Math.round(t*FPS);
+ U.time.value=t>150.58?t-END:t;puffL.length=0;aN=0;eyes=[];faces=[];crN=0;qbReset();const f=Math.round(t*FPS);
  let sh=0;const hit=(a,k,d=7)=>{if(t>a)sh+=k*Math.exp(-(t-a)*d)};for(const[a,k]of[[.24,1],[6.55,.8],[9.4,1.6],[15.5,2.2],[16.56,.5],[17.02,.5],[17.54,.5],[21.95,1.8],[28.35,1.2],[30.66,1.2],[46.66,1.6],[50.28,1.6],[55.5,1.6],[59.48,1.2],[60.3,2],[65.98,1.3],[82.2,2.2],[90.72,1.6],[95.12,1.4],[100.44,1.4],[109.28,3.4],[118.06,.8],[128.12,1],[128.4,1],[128.72,1.4],[131.66,.8],[132.02,.8],[132.44,.8],[133.1,1],[135.14,2.6],[140.3,3],[147.46,1.2],[149.04,1.8]])hit(a,k);
  if(between(t,36.8,38))sh+=.3;if(between(t,59.9,61.7))sh+=.35;if(between(t,105.7,109.28))sh+=lp(.1,1.1,ss(105.7,109.2,t));if(between(t,142,144.9))sh+=.35;if(between(t,97,99.1))sh+=.12;
  const c=camAt(K3,t);if(between(t,135.46,136.5)||between(t,137.36,138)){}cam.position.set(c.p[0]+(rnd(f,1)-.5)*sh,c.p[1]+(rnd(f,2)-.5)*sh,c.p[2]+(rnd(f,3)-.5)*sh);cam.fov=c.f;cam.up.set(Math.sin(t*1.3)*.012,1,0);cam.lookAt(c.g[0]+(rnd(f,4)-.5)*sh,c.g[1]+(rnd(f,5)-.5)*sh,c.g[2]);cam.updateProjectionMatrix();cam.updateMatrixWorld();
