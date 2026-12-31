@@ -43,7 +43,7 @@ const K=[
  {t:92.42,d:.32,p:[8,27,80],g:[0,24.5,26],dp:[-4,0,-12],dg:Z3,f:46},
  {t:96.0,d:.34,p:[-10,27,82],g:[0,24.5,26],dp:[8,0,-4],dg:Z3,f:46},
  {t:97.4,d:.42,p:[72,56,-76],g:[0,25,6],dp:[-22,-14,22],dg:[0,2,0],f:44},
- {t:99.1,d:.42,p:[34,37,22],g:[0,25,-26],dp:[-6,-1,-8],dg:Z3,f:44},
+ {t:99.1,d:.24,p:[34,37,22],g:[0,25,-26],dp:[-6,-1,-8],dg:Z3,f:44},
  {t:100.75,d:.4,p:[24,45,-34],g:[2,34,6],dp:[-5,-1,8],dg:[2,3,0],f:42},
  {t:102.35,d:.42,p:[46,38,96],g:[6,24,-4],dp:[-6,0,-4],dg:Z3,f:46},
  {t:103.95,d:.4,p:[5,27,70],g:[0,25,8],dp:[-3,0,-6],dg:Z3,f:46},
@@ -160,7 +160,7 @@ function state(t){
   for(let i=0;i<N6;i++){const T0=108.08+i*.2,e=back(cl((t-T0)/.32));if(t<T0)continue;const T1=109.62+i*.2,h=io(cl((t-T1)/.32));const gx=(i%2?10.4:-10.4),gy=[43,26,9][i>>1];const X=lp(lp(0,gx,e),0,h),Y=lp(lp(25,gy,e),26,h),Z=lp(lp(10,38,e),40+i*lp(1.3,.12,mg),h);const top=i===5;const n=top?done||1:1;if(!top&&mg>=1)continue;
    card(i,'N',PN9,{uGain:lp(.15,1.12,top?mg:0),uNoise:.085/Math.sqrt(n)*(top&&mg>=1?.1:1),uSeed:i*17+3},X,Y+out*0,Z*(1-out)+8*out,lp(lp(.2,.98,e),1.22,h)*(1-out),0,(1-h)*(i%2?-.06:.06))}
   flash(t,111.75,[0,28,44],30,.4)}
- if(m)pose(m);else wvReal(t,zM);lights();U.time.value=tl;clo(tl);if(between(t,41.95,44.95)||between(t,86.55,88.3)||between(t,28.8,31.75))MN.g.visible=false;
+ if(m)pose(m);else wvReal(t,zM);lights();U.time.value=tl;clo(tl);if(between(t,41.95,44.95)||between(t,86.55,88.3)||between(t,28.97,31.72))MN.g.visible=false;
  qbDone();finish(c);sunAt(between(t,57.3,60.3)?40:95,[0,0,between(t,44,56)||between(t,106,112.6)?16:-4],dir);if(inside){sun.intensity*=.9;hemi.intensity*=.42}
 }
 function wvReal(t,z){t<20||t>100.9?pose(t>100.9?{bro:.5,mth:.6,r:V(12,36,4),rp:V(1,.2,-.2),l:V(-8,17,5)}:{z,bro:.4,mth:.4,r:V(12.5,34+2.2*Math.sin(t*9),4),rp:V(1,.2,-.2)}):pose({z,bro:.4,mth:.4,r:V(12.5,34+2.2*Math.sin(t*9),4),rp:V(1,.2,-.2)})}

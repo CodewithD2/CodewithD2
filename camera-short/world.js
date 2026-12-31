@@ -73,7 +73,7 @@ function pic(w,h,p,ih=IH){const un={tI:{value:null},tD:{value:dgT},uP:{value:new
  float lum(vec3 v){return dot(v,vec3(.3,.59,.11));}
  vec3 L(vec3 s){return pow(s,vec3(2.2));}
  vec3 look(vec2 s,float lod){vec3 v=smp(s,lod);
-  if(uFan>0.){float row=.5-s.y/(2.*uP.y);float r=length(s);float th=atan(s.y,s.x)-uFA-row*uFT;float b=fract(th*4./6.28318+.012*r);float k=smoothstep(.0,.03,b)*smoothstep(.46,.43,b)*smoothstep(11.2,11.0,r);float in9=smoothstep(.05,.07,b)*smoothstep(.41,.39,b)*smoothstep(10.8,10.6,r);v=mix(v,L(vec3(.09,.07,.14)),k);v=mix(v,L(b<.2?vec3(.45,.75,.95):vec3(.18,.47,.79)),in9);float h=smoothstep(2.3,2.2,r);v=mix(v,L(vec3(.09,.07,.14)),h);v=mix(v,L(vec3(.96,.76,.18)),smoothstep(2.,1.9,r));}
+  if(uFan>0.){float row=.5-s.y/(2.*uP.y);float r=length(s);float th=atan(s.y,s.x)-uFA-row*uFT;float b=fract(th*4./6.28318+.012*r);float gr=length(.63662*vec2(-s.y/(r*r),s.x/(r*r)+uFT/(2.*uP.y))+.012*s/r);float ol=.42*gr,aa=.06*gr+.0005;float e9=min(b,.46-b);float k=smoothstep(0.,aa,e9)*smoothstep(11.2,11.0,r);float in9=smoothstep(ol,ol+aa,e9)*smoothstep(10.8,10.6,r);v=mix(v,L(vec3(.09,.07,.14)),k);v=mix(v,L(b<.2?vec3(.45,.75,.95):vec3(.18,.47,.79)),in9);float h=smoothstep(2.3,2.2,r);v=mix(v,L(vec3(.09,.07,.14)),h);v=mix(v,L(vec3(.96,.76,.18)),smoothstep(2.,1.9,r));}
   v*=uGain;if(uGray>0.)v=mix(v,vec3(lum(v)),uGray);return v;}
  void main(){vec3 v;vec2 N=vec2(${GRID[0]}.,${GRID[1]}.);vec2 gp=(p/uP*.5+.5)*N;vec2 id=floor(gp),f=fract(gp);vec2 s=p;
   if(uGrid>0.){vec2 cp=((id+.5)/N-.5)*2.*uP;v=look(cp,5.);vec3 raw=v;float par=mod(id.x,2.)+2.*mod(id.y,2.);int ch=par==0.||par==3.?1:par==1.?0:2;
@@ -117,7 +117,7 @@ const glM=M('#a9e0ea',{s:.04,amt:.25,em:'#4aa6c0',ei:.22,frag:'{float d=length(v
 const GLS=grp(RIG);{const o=me(new T.SphereGeometry(7.3,40,24),glM,GLS);o.scale.z=.30;const g=me(new T.TorusGeometry(7.3,.55,10,48),C.gold,GLS)}
 // a door from a balcony
 const DR=grp(RIG),LF=[];{DR.position.set(0,HY,-13.4);const m=M('#3f8f5a',{s:.12}),m2=M('#2f6f48',{s:.12});for(const q of[-1,1]){rb(1.8,25,2.4,.4,C.cream,DR,q*11,0,0);rb(23.8,1.8,2.4,.4,C.cream,DR,0,q*12.2,0);const L=grp(DR);L.position.set(q*10,0,-.6);rb(1.2,22.4,1,.2,m2,L,-q*.6,0,0);rb(1.2,22.4,1,.2,m2,L,-q*9.3,0,0);for(const v of[-1,0,1])rb(9.6,1.3,1,.2,m2,L,-q*5,v*10.5,0);for(let i=0;i<12;i++){const s=rb(8,1.1,.4,.1,m,L,-q*5,-9.2+i*1.68,0);s.rotation.x=.5}me(new T.SphereGeometry(.6,10,8),C.gold,L,-q*8.8,0,-1);LF.push(L)}for(const q of[-1,1])rb(1.2,1.2,10,.2,C.steel2,DR,q*10.6,-11.6,6)}
-const door=k=>LF.forEach((L,i)=>L.rotation.y=(i?-1:1)*k*2.0*-1);
+const door=k=>LF.forEach((L,i)=>L.rotation.y=(i?-1:1)*k*1.9);
 // pictures on paper
 const CRD=[...Array(7)].map((_,i)=>{const g=grp();HIDE.push(g);rb(17,20.5,.5,.3,C.white,g,0,0,-.3);const p=pic(14.6,17.2,g,[7.3,8.6]);p.position.set(0,.6,.02);const pb=null;return{g,p}});
 const PAP=new T.InstancedMesh(new T.BoxGeometry(17,20,.25),M('#fff6e2',{s:.2,amt:.4}),60);PAP.frustumCulled=false;PAP.castShadow=true;X2.add(PAP);HIDE.push(PAP);
