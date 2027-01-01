@@ -1,0 +1,2 @@
+F="loudnorm=I=-14:TP=-1.5:LRA=11"; J=$(ffmpeg -hide_banner -i mix.wav -af $F:print_format=json -f null - 2>&1 | tail -12); g(){ echo "$J" | grep "\"$1\"" | cut -d'"' -f4; }
+ffmpeg -v error -y -i mix.wav -af "$F:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 final.wav; ffmpeg -hide_banner -i final.wav -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I:|Peak"; ffmpeg -v error -y -i final.wav -ac 1 -ar 16000 m16.wav
