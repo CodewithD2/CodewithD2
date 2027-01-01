@@ -5,7 +5,7 @@ A 130.5 s vertical Short. It starts with a hole in a steel plate and ends with a
 What is real in the pictures (1 unit = 1 mm):
 
 - The picture on the wall, film, ground glass and prism is not drawn. `capture()` in `parts.js` renders the scene from the position of the lens, and each surface samples it with the geometry it would have: upside down and swapped on the film, upright but swapped on the ground glass, and correct after the prism.
-- The film is 35 mm: a 36×24 mm frame, 38 mm from frame to frame, 8 holes of 4.75 mm pitch per frame. The toothed drum has 8 teeth a side, and the gears that turn it have real tooth counts (48, 16, 16, 20) and mesh. One stroke of the lever, 120°, turns the drum once.
+- The film is 35 mm film: a 36×24 mm frame, 38 mm from frame to frame, 8 holes of 4.75 mm pitch per frame. The toothed drum has 8 teeth a side, and the gears that turn it have real tooth counts (48, 16, 16, 20) and mesh. One stroke of the lever, 120°, turns the drum once.
 - Focus follows the thin-lens formula for a 50 mm lens: when the man moves from 250 mm to 205 mm, the lens has to move about 3.6 mm forward.
 - At 1/1000 s a 2 mm slit means the curtains move at 2 m/s, which is normal for a cloth shutter.
 - The mirror is at 45° and the ground glass is as far from it as the film is. The light path in the prism is worked out from its angles (112.5° and 157.5°).

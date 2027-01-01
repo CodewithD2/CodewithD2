@@ -28,15 +28,18 @@ def rub(t0,d,lo,hi,g,a=.05,r=.08,p=0,mod=None):
     put(fade(x,min(a,d/2.1),min(r,d/2.1)),t0,g,p)
 def air(t0,d,g=.1,p=0):t=ax(d);put(nz(d,180,1400)*S(np.pi*(t/d)**1.5)**2,t0,g,p)   # something moved past
 def screw(t0,d=.22,g=.16,p=0):
+    g*=1.7
     n=7
     for i in range(n):clk(t0+i*d/n,g*(.5+.5*i/n),3300+i*90+200*R(),p)
     rub(t0,d,1800,6000,g*.5,mod=34);metal(t0+d,g*1.1,980,p)
 def thread(t0,d,g=.14,rate=16,p=0):                                    # metal thread turning, greased
+    g*=1.6
     rub(t0,d,700,4200,g,.08,.12,p,rate);rub(t0,d,160,520,g*.9,.08,.12,p,rate/2)
     for i in range(int(d*rate)):clk(t0+i/rate+.008*R(),g*.28,2100+500*R(),p)
 def ratchet(t0,d,n,g=.16,p=0):
+    g*=1.8
     for i in range(n):q=(i+.5)/n;T=t0+d*(.5-np.arcsin(1-2*q)/np.pi);clk(T,g*(.8+.4*R()),2300+700*R(),p);hit(T,720+60*R(),g*.5,60,5,130,.4,.3,p,.12)
-def film(t0,d,g=.16,p=0):rub(t0,d,2200,9500,g,.03,.06,p,26);rub(t0,d,600,1800,g*.5,.03,.06,p,13)
+def film(t0,d,g=.16,p=0):g*=1.4;rub(t0,d,2200,9500,g,.03,.06,p,26);rub(t0,d,600,1800,g*.5,.03,.06,p,13)
 def curtain(t0,d,g=.34,p=.2):                                          # cloth on a spring roller, then the stop
     t=ax(d);x=nz(d,500,5200)*(t/d)**.5;put(fade(x,.01,.008),t0,g,p);put(fade(S(P*(60*t+90*t*t/d))*(t/d),.01,.01),t0,g*.5,p)
     hit(t0+d,980,g*1.0,40,7,120,.8,.9,p,.3);clk(t0+d+.018,g*.35,1900,p)
@@ -56,7 +59,7 @@ watch(13.9,15.5,.2);watch(15.5,17.2,.1)
 rub(20.95,.55,200,900,.05,.15,.25)                                      # a yawn, mostly breath
 for q in(21.75,22.12,22.5):rub(q,.2,500,2600,.045,.06,.1)
 air(24.42,.35,.08);clk(24.8,.3,1500)
-rub(24.82,.72,900,5200,.17,.04,.05,0,52);rub(24.82,.72,180,700,.15,.04,.05,0,26)
+rub(24.82,.72,900,5200,.27,.04,.05,0,52);rub(24.82,.72,180,700,.24,.04,.05,0,26)
 t=ax(.74);put(fade((S(P*142*t)+.5*S(P*284*t+1)+.3*S(P*431*t))*(1+.3*S(P*26*t)),.06,.1),24.8,.055)
 steel(25.6,.16,2200)
 for q in range(5):clk(25.72+q*.07+.03*R(),.05,4200+900*R(),R()-.5)
@@ -88,6 +91,7 @@ air(99.05,.4,.05);thread(99.1,.4,.10,20);metal(99.5,.3,700)
 clk(102.9,.10,1300)
 rub(107.15,.4,1600,7000,.09,mod=22);steel(107.55,.22,2000);clk(107.62,.14,2600)
 def blades(t0,d,g):
+    g*=2
     rub(t0,d,2400,9500,g,.03,.05,0,30)
     for i in range(8):clk(t0+d*i/8+.01*R(),g*.7,3400+1000*R(),R()*.6-.3)
 blades(108.05,.68,.17);clk(108.75,.26,1800);blades(109.75,.34,.20);clk(110.1,.34,1700)
