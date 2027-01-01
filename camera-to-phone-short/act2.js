@@ -39,7 +39,7 @@ function dig(T){
   cm(T,140.72,143,[70,46,330],[2,6,80],36,[26,18,300],[0,3,88],34.5,{ap:7,j:shk(T,141.12,.4)})}
  else if(T<145.92){// ---- what is the mirror for?
   const mk=kf(T,[[143,1],[144.68,1],[144.84,0],[145.5,0],[145.62,1]]);openCam(T,mk);screenOn(T,1,0,mk>.5?1:.0);seM.uniforms.tI.value=live(T);seM.uniforms.uG.value=mk>.5?.55:0;if(mk>.95)for(const q of[-9,0,9]){const O=V(q*.6,26,-190);way([O,V(q,q*.4,0),V(-O.x*F/190+0,-26*F/190,62)],1,.16)}
-  lights(.85,1,120,[0,0,50],[130,130,40]);cm(T,143,145.92,[134,50,222],[4,2,72],35,[152,40,112],[2,4,46],36,{ap:6,j:shk(T,144.82,.3)+shk(T,145.62,.3)})}
+  lights(.85,1,120,[0,0,50],[130,130,40]);if(T<144.6)cm(T,143,144.6,[134,50,222],[4,2,72],35,[140,48,186],[4,3,66],35,{ap:6});else{lights(.8,1,110,[0,10,40]);cm(T,144.6,145.92,[104,34,-52],[0,6,40],38,[122,62,-44],[0,16,40],38,{ap:7,j:shk(T,144.82,.3)+shk(T,145.62,.3)})}}
  else if(T<148.05){// ---- out with the mirror, and the glass above it
   openCam(T,1);screenOn(T,1);seM.uniforms.tI.value=live(T);seM.uniforms.uG.value=.5;const a=Math.pow(cl((T-146.05)/.42),2),b=Math.pow(cl((T-146.95)/.5),2),c=Math.pow(cl((T-147.12)/.5),2);
   mir(lp(1,.55,ss(146.0,146.2,T)));MR.position.x=a*150;MR.position.y=15.6+a*26;MR.rotation.y=-a*.7;MR.visible=a<1;for(const[o,k]of[[PR,b],[EY,b],[GG,c]]){o.position.y+=k*130;o.visible=k<1}PR.rotation.z=b*.3;
